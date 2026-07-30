@@ -43,7 +43,8 @@ with col2:
 
     # If we have a verified folder stored in our memory bank, list the songs!
     if st.session_state.folder_path:
-        current_dir = st.session_state.folder_path
+        # Ensure we have a proper string path (avoid None typed values for static checkers)
+        current_dir = str(st.session_state.folder_path)
         
         # Core conditional loop: Filter out ONLY audio files inside the directory
         valid_tracks = []
@@ -59,7 +60,8 @@ with col2:
             selected_filename = st.selectbox("🎯 Pick a track to play:", valid_tracks)
             
             # Combine the folder path and song name to get the absolute target file location
-            full_audio_path = os.path.join(current_dir, selected_filename)
+            # Coerce both parts to str to satisfy type expectations of os.path.join
+            full_audio_path = os.path.join(str(current_dir), str(selected_filename))
             
             # Read the raw binary bytes of the local file so the web browser can stream it
             with open(full_audio_path, "rb") as audio_file:
